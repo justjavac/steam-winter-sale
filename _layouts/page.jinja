@@ -1,0 +1,22 @@
+---
+layout: base
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+    </nav>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="page-head__lead">{{ page.description }}</p>{% endif %}
+  </div>
+</section>
+<article class="section page-body">
+  <div class="container prose">
+    {{ body }}
+    <div class="page-meta">
+      <span>数据快照 {{ data.meta.snapshot_date }}</span>
+      <span>更新时间 {{ data.meta.generated_at[:16] | replace("T", " ") }}（北京时间）</span>
+      <span><a href="/llms.txt">llms.txt</a> · <a href="/api/v1/index.json">JSON API</a></span>
+    </div>
+  </div>
+</article>

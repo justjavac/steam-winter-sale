@@ -1,0 +1,130 @@
+---
+layout: base
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "2026 Steam 冬季特卖价格档",
+  "description": {{ page.description | json }},
+  "url": {{ (data.meta.site_url ~ "/") | json }},
+  "numberOfItems": 11,
+  "itemListElement": [
+    {% for t in data.meta.tiers %}
+    {"@type": "ListItem", "position": {{ t.index + 1 }}, "name": {{ (t.label ~ " Steam 冬促游戏推荐（100 款）") | json }}, "url": {{ (data.meta.site_url ~ "/tier/" ~ t.slug ~ "/") | json }}}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span aria-hidden="true">/</span><span>Steam 冬季特卖 2026</span><span aria-hidden="true">/</span><span aria-current="page">全部游戏</span>
+    </nav>
+    <h1>Steam 冬季特卖 2026 游戏列表</h1>
+    <p class="page-head__lead">2026 Steam 冬季特卖（北京时间 12 月 18 日 02:00 至 1 月 5 日 02:00）国区折扣游戏，按折后价分成 11 档，每档 100 款，共 1,100 款。价格、折扣、好评率、简中支持与 Steam Deck 状态一表看完，点击即可前往 Steam。</p>
+    <p class="page-head__meta">
+      <span><strong>{{ data.meta.stats.total_games }}</strong> 款游戏</span><span class="meta-dot">·</span>
+      <span><strong>{{ data.meta.stats.tier_count }}</strong> 个价格档</span><span class="meta-dot">·</span>
+      <span>平均折扣 <strong>{{ data.meta.stats.avg_discount }}%</strong></span><span class="meta-dot">·</span>
+      <span>平均好评率 <strong>{{ data.meta.stats.avg_review_percent }}%</strong></span><span class="meta-dot">·</span>
+      <span>简中 <strong>{{ data.meta.stats.zh_cn_count }}</strong> 款</span><span class="meta-dot">·</span>
+      <span class="countdown-inline" id="sale-countdown" data-start-ts="{{ data.meta.sale.start_ts }}" data-end-ts="{{ data.meta.sale.end_ts }}"><span data-cd-label>距冬促结束</span> <b data-cd="days">--</b> 天 <b data-cd="hours">--</b> 时 <b data-cd="minutes">--</b> 分</span><span class="meta-dot">·</span>
+      <span data-snapshot-date="{{ data.meta.snapshot_date }}" data-generated-at="{{ data.meta.generated_at }}">数据快照 {{ data.meta.snapshot_date }}</span>
+    </p>
+
+    <nav class="tier-tabs" id="tiers" aria-label="价格档导航">
+      <a class="tier-tab is-active" href="/" aria-current="page" data-tier-tab="all">全部<span>{{ data.meta.stats.total_games }}</span></a>
+      {% for t in data.meta.tiers %}
+      <a class="tier-tab" href="/tier/{{ t.slug }}/" data-tier-tab="{{ t.slug }}">{{ t.short_label }}<span>100</span></a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="list-section" aria-label="全部 1,100 款游戏">
+  <div class="container">
+    <div class="list-toolbar" data-tier-toolbar>
+      <label class="toolbar-search">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input type="search" id="tier-search" placeholder="搜索游戏名、开发商或分类…" autocomplete="off" data-tier-search aria-label="在列表中搜索">
+      </label>
+      <div class="filter-chips" role="group" aria-label="筛选游戏">
+        <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+        <button class="filter-chip" type="button" data-filter="zh">简中</button>
+        <button class="filter-chip" type="button" data-filter="top">90%+ 好评</button>
+        <button class="filter-chip" type="button" data-filter="deck">Deck 可玩</button>
+        <button class="filter-chip" type="button" data-filter="single">单人</button>
+        <button class="filter-chip" type="button" data-filter="coop">合作 / 多人</button>
+        <button class="filter-chip" type="button" data-filter="fav">收藏 <span data-fav-count>0</span></button>
+      </div>
+      <div class="toolbar-right">
+        <label class="toolbar-sort">
+          <span>排序</span>
+          <select data-tier-sort aria-label="排序方式">
+            <option value="rank">综合推荐</option>
+            <option value="price-asc">价格从低到高</option>
+            <option value="price-desc">价格从高到低</option>
+            <option value="discount">折扣最大</option>
+            <option value="review">好评率最高</option>
+            <option value="reviews">评测数最多</option>
+          </select>
+        </label>
+        <button class="btn btn--sm" type="button" data-random-pick data-random-list>随机抽一款</button>
+      </div>
+    </div>
+    <div class="toolbar-status">
+      <span class="toolbar-status__left"><span data-result-count aria-live="polite">显示 {{ data.meta.stats.total_games }} / {{ data.meta.stats.total_games }} 款</span><button class="btn btn--sm" type="button" data-export-favs hidden>复制收藏清单</button></span>
+      <span class="toolbar-status__hint">按档内综合推荐分排序 · 点击游戏名看详情或前往 Steam · 收藏与对比保存在本机浏览器 · 价格以 Steam 结算页为准</span>
+    </div>
+    <p class="mobile-scroll-hint">表格可左右滑动查看完整列，首列游戏名固定。</p>
+
+    <div class="table-wrap">
+      <table class="game-table" aria-label="2026 Steam 冬季特卖游戏列表">
+        <caption class="sr-only">2026 Steam 冬季特卖国区折扣游戏，按折后价分为 11 档，每档 100 款，共 1,100 款，按档内综合推荐分排序。</caption>
+        <thead>
+          <tr>
+            <th class="col-rank" scope="col" title="该游戏在本价格档 100 款中的推荐排名">档内 #</th>
+            <th class="col-game" scope="col">游戏</th>
+            <th class="col-tier" scope="col">档位</th>
+            <th class="col-discount" scope="col">折扣</th>
+            <th class="col-price" scope="col">价格</th>
+            <th class="col-review" scope="col">评价</th>
+            <th class="col-zh" scope="col">简中</th>
+            <th class="col-deck" scope="col">Deck</th>
+            <th class="col-release" scope="col">发售日</th>
+            <th class="col-actions" scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody data-tier-list>
+          {% for tier in data.tiers %}
+          <tr class="group-row" data-group="{{ tier.slug }}">
+            <th colspan="10" scope="colgroup">
+              <span class="group-row__title">{{ tier.label }}<span class="group-row__count">100 款</span></span>
+              <span class="group-row__meta">平均折后价 ¥{{ tier.stats.avg_price }} · 平均折扣 {{ tier.stats.avg_discount }}% · 平均好评 {{ tier.stats.avg_review_percent }}%</span>
+              <a class="group-row__link" href="/tier/{{ tier.slug }}/">查看本档榜单 →</a>
+            </th>
+          </tr>
+          {% for game in tier.games %}
+          {% include "game-row.jinja" %}
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" data-empty hidden>
+      <strong>没有符合条件的游戏</strong>
+      <span data-empty-text>换个关键词，或清空筛选重新看看全部 1,100 款。</span>
+      <div class="empty-state__actions">
+        <button class="btn btn--sm" type="button" data-reset-filters>清空筛选</button>
+        <a class="btn btn--sm" href="/?filter=fav" data-empty-fav-link hidden>查看全部档位的收藏</a>
+      </div>
+    </div>
+
+    <div class="list-notes">
+      <p>价格口径：按折后价左闭右开分档（¥10.00 归入 10–20 元档，¥100.00 归入 100 元以上档，¥1.00 以下不收录）。排名方法：50% 贝叶斯平滑好评率 + 25% 评测热度 + 25% 折扣力度，同一开发商每档最多 6 款；带金色序号的是各档前 3 名。数据快照 {{ data.meta.snapshot_date }}，最终价格以 Steam 结算页为准。</p>
+      <p>机器可读版本：<a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api/v1/catalog.json">catalog.json</a> · <a href="/api/v1/catalog.csv">catalog.csv</a> · <a href="/api/v1/openapi.json">OpenAPI 3.1</a> · <a href="/methodology/">完整榜单方法</a></p>
+    </div>
+  </div>
+</section>

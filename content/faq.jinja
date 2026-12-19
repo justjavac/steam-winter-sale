@@ -1,0 +1,33 @@
+---
+title: "常见问题：Steam 冬促时间、价格档与榜单口径"
+description: "2026 Steam 冬季特卖什么时候结束？榜单的 11 个价格档怎么划分？每档 100 款如何选出？价格是否为实时价？关于冬促百选的 10 个常见问题一次说清。"
+layout: page
+body_class: page-faq
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in data.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | json }},
+      "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | json }}}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+<div class="faq-callout">
+  <strong>先给结论：</strong>2026 Steam 冬季特卖于北京时间 2026 年 12 月 18 日 02:00 开始，2027 年 1 月 5 日 02:00 结束；本站按折后价分 11 档、每档 100 款，共 1,100 款国区付费游戏，数据为快照价，最终以 Steam 结算页为准。
+</div>
+<div class="faq-list faq-list--full">
+  {% for item in data.faq %}
+  <details class="faq-item"{% if loop.first %} open{% endif %}>
+    <summary>{{ item.q }}</summary>
+    <p>{{ item.a }}</p>
+  </details>
+  {% endfor %}
+</div>
+<p class="faq-more">还有问题？查看 <a href="/methodology/">榜单方法与数据口径</a>，或直接读取 <a href="/llms-full.txt">llms-full.txt</a> 与 <a href="/api/v1/index.json">JSON API</a>。</p>

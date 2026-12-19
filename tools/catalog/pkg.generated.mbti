@@ -1,0 +1,15 @@
+// Generated file, DON'T EDIT IT
+package "justjavac/steam-winter-sale/tools/catalog"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Game
+
+type TierDef
+
+// Type aliases
+
+// Traits

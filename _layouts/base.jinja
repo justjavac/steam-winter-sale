@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.seo.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
+  <link rel="canonical" href="{{ page.seo.canonical | safe }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{{ page.seo.og_type }}">
+  <meta property="og:title" content="{{ page.seo.og_title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.seo.canonical | safe }}">
+  <meta property="og:image" content="{{ site.url }}/og-default.png">
+  <meta property="og:locale" content="{{ page.seo.og_locale }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.seo.og_title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ site.url }}/og-default.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="alternate" type="application/json" href="/api/v1/index.json" title="JSON API">
+  <link rel="alternate" type="application/json" href="/api/v1/openapi.json" title="OpenAPI 3.1">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  {% if page.seo.json_ld %}<script type="application/ld+json">{{ page.seo.json_ld | safe }}</script>{% endif %}
+</head>
+<body class="{{ page.body_class | default('') }}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 20.3l-1.4-1.3C5.4 14.3 2.5 11.6 2.5 8.3 2.5 5.6 4.6 3.5 7.3 3.5c1.5 0 3 .7 4 1.9l.7.9.7-.9c1-1.2 2.5-1.9 4-1.9 2.7 0 4.8 2.1 4.8 4.8 0 3.3-2.9 6-8.1 10.7L12 20.3z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1.1-1.1"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M5 7h6M5 12h6M5 17h6"/><path d="M17 4v16M14 7l3-3 3 3M14 17l3 3 3-3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+  </svg>
+  {% include "header.jinja" %}
+  <div class="sale-banner" data-sale-banner hidden>
+    <div class="container">
+      <strong>2026 Steam 冬季特卖已结束</strong>
+      <span>本页价格与折扣为活动期间（截至 2027-01-05 02:00 北京时间）的数据快照，仅供参考；实际价格以 Steam 结算页为准。</span>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="快捷导航">
+    <div class="container subnav__inner">
+      <a href="/">全部游戏</a>
+      <a href="/methodology/">榜单方法</a>
+      <a href="/faq/">常见问题</a>
+      <a href="/api/v1/index.json">API</a>
+    </div>
+  </nav>
+  <main id="main">{{ body }}</main>
+  {% include "footer.jinja" %}
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" type="button" data-to-top hidden aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    <span>顶部</span>
+  </button>
+  <div class="drawer" id="detail-drawer" hidden>
+    <div class="drawer__backdrop" data-drawer-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <button class="drawer__close" type="button" data-drawer-close aria-label="关闭详情">Esc</button>
+      <div class="drawer__body" id="drawer-body"></div>
+    </aside>
+  </div>
+  <div class="compare-tray" id="compare-tray" hidden>
+    <div class="container compare-tray__inner">
+      <span class="compare-tray__label">对比 <b data-compare-count>0</b>/4</span>
+      <div class="compare-tray__items" id="compare-items"></div>
+      <div class="compare-tray__actions">
+        <button class="btn btn--sm btn--primary" type="button" data-compare-open disabled>开始对比</button>
+        <button class="btn btn--sm" type="button" data-compare-clear>清空</button>
+      </div>
+    </div>
+  </div>
+  <div class="compare-modal" id="compare-modal" hidden>
+    <div class="compare-modal__backdrop" data-compare-close></div>
+    <div class="compare-modal__panel" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <div class="compare-modal__head">
+        <h2 id="compare-title">游戏对比</h2>
+        <button class="icon-close" type="button" data-compare-close aria-label="关闭对比">Esc</button>
+      </div>
+      <div class="compare-modal__body" id="compare-body"></div>
+    </div>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

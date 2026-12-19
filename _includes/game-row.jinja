@@ -1,0 +1,47 @@
+<tr class="game-row" id="app-{{ game.appid }}" data-appid="{{ game.appid }}" data-rank="{{ game.rank }}" data-tier="{{ tier.slug }}" data-price="{{ game.price }}" data-orig="{{ game.original_price_text }}" data-discount="{{ game.discount_percent }}" data-review="{{ game.review_percent }}" data-reviews="{{ game.review_count }}" data-zh="{{ 1 if game.zh_cn else 0 }}" data-deck="{{ game.steam_deck }}" data-cats="{{ game.categories | join('|') }}" data-name="{{ game.name }}" data-dev="{{ game.developers }}" data-release="{{ game.release_date }}" data-fav-item>
+  <td class="col-rank"><span class="rank-num{% if game.rank <= 3 %} rank-num--top rank-num--{{ game.rank }}{% endif %}"{% if game.rank <= 3 %} title="本档综合推荐第 {{ game.rank }} 名"{% endif %}>{{ game.rank }}</span></td>
+  <td class="col-game">
+    <div class="game-cell">
+      <button class="game-thumb" type="button" data-detail="{{ game.appid }}" tabindex="-1" aria-hidden="true">
+        <img class="game-cell__thumb" src="{{ game.header_image }}" alt="" width="96" height="45" loading="lazy" decoding="async">
+      </button>
+      <div class="game-cell__body">
+        <a class="game-cell__name" href="{{ game.steam_url }}" target="_blank" rel="noopener nofollow" data-detail-link="{{ game.appid }}">{{ game.name }}</a>
+        <span class="game-cell__sub">
+          {% if game.developers %}<span>{{ game.developers }}</span><span class="dot">·</span>{% endif %}
+          <span>{{ game.release_year }}</span>
+          {% for cat in game.categories %}{% if loop.index <= 2 %}<span class="dot">·</span><span>{{ cat }}</span>{% endif %}{% endfor %}
+        </span>
+      </div>
+    </div>
+  </td>
+  <td class="col-tier"><a class="tier-badge" href="/tier/{{ tier.slug }}/">{{ tier.short_label }}</a></td>
+  <td class="col-discount">-{{ game.discount_percent }}%</td>
+  <td class="col-price">
+    <span class="price-now">{{ game.price_text }}</span>
+    <span class="price-was">{{ game.original_price_text }}</span>
+  </td>
+  <td class="col-review">
+    <div class="review-line"><span class="review-dot review-dot--{{ game.review_tone }}" aria-hidden="true"></span><span>{{ game.review_label }}</span> <strong>{{ game.review_percent }}%</strong></div>
+    <div class="review-count">{{ game.review_count_text }} 篇评测</div>
+  </td>
+  <td class="col-zh">{% if game.zh_cn %}<span class="flag-yes" aria-label="支持简体中文">✓</span>{% else %}<span class="flag-no" aria-label="不支持简体中文">—</span>{% endif %}</td>
+  <td class="col-deck">
+    {% if game.steam_deck == "verified" %}<span class="deck-verified">已验证</span>{% elif game.steam_deck == "playable" %}<span class="deck-playable">可玩</span>{% elif game.steam_deck == "unsupported" %}<span class="deck-unsupported">不支持</span>{% else %}<span class="flag-no">—</span>{% endif %}
+  </td>
+  <td class="col-release">{{ game.release_date }}</td>
+  <td class="col-actions">
+    <div class="row-actions">
+      <button class="icon-btn fav-btn" type="button" data-fav="{{ game.appid }}" aria-label="收藏 {{ game.name }}" aria-pressed="false" title="收藏">
+        <svg class="icon" aria-hidden="true"><use href="#i-fav"/></svg>
+      </button>
+      <button class="icon-btn compare-btn" type="button" data-compare="{{ game.appid }}" aria-label="把 {{ game.name }} 加入对比" aria-pressed="false" title="加入对比">
+        <svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>
+      </button>
+      <button class="icon-btn copy-btn" type="button" data-copy="/tier/{{ tier.slug }}/#app-{{ game.appid }}" aria-label="复制 {{ game.name }} 的榜位链接" title="复制榜位链接">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+      </button>
+      <a class="steam-link" href="{{ game.steam_url }}" target="_blank" rel="noopener nofollow" aria-label="在 Steam 查看 {{ game.name }}">Steam <span aria-hidden="true">↗</span></a>
+    </div>
+  </td>
+</tr>

@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="冬促百选 首页">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        冬促百选
+        <span class="brand__sub">Steam 冬季特卖 2026</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/">全部游戏</a>
+      <a href="/methodology/">榜单方法</a>
+      <a href="/faq/">常见问题</a>
+      <a href="/api/v1/index.json">API</a>
+    </nav>
+    <div class="header__actions">
+      <button class="search-open" type="button" data-search-open aria-label="搜索全部 1,100 款游戏">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <span>搜索游戏…</span>
+        <kbd>/</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-modal__backdrop" data-search-close></div>
+  <div class="search-modal__panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-modal__head">
+      <h2 id="search-title">搜索 1,100 款冬促游戏</h2>
+      <button class="icon-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-modal__input">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input type="search" id="global-search-input" placeholder="输入游戏名或分类，例如：双人成行、Hades、生化危机…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="search-modal__hint">支持中文名、英文名与分类关键词；点击结果跳到对应价格档位。</div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </div>
+</div>

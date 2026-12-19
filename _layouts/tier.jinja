@@ -1,0 +1,173 @@
+---
+layout: base
+---
+{% set tier = data.tiers[page.tier_index] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": {{ (tier.label ~ " Steam 冬促游戏推荐（100 款）") | json }},
+  "description": {{ page.description | json }},
+  "url": {{ (data.meta.site_url ~ "/tier/" ~ tier.slug ~ "/") | json }},
+  "numberOfItems": 100,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "itemListElement": [
+    {% for g in tier.games %}
+    {
+      "@type": "ListItem",
+      "position": {{ g.rank }},
+      "item": {
+        "@type": "Product",
+        "name": {{ g.name | json }},
+        "image": {{ g.header_image | json }},
+        "description": {{ g.description | json }},
+        "category": "VideoGame",
+        "brand": {"@type": "Brand", "name": {{ (g.developers if g.developers else "Steam") | json }}},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": {{ g.review_percent }}, "bestRating": 100, "worstRating": 0, "ratingCount": {{ g.review_count }}},
+        "offers": {
+          "@type": "Offer",
+          "url": {{ g.steam_url | json }},
+          "price": {{ (g.price_text | replace("¥", "")) | json }},
+          "priceCurrency": "CNY",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-01-05"
+        }
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": {{ (data.meta.site_url ~ "/") | json }}},
+    {"@type": "ListItem", "position": 2, "name": {{ (tier.label ~ " Steam 冬促游戏推荐") | json }}, "item": {{ (data.meta.site_url ~ "/tier/" ~ tier.slug ~ "/") | json }}}
+  ]
+}
+</script>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span aria-hidden="true">/</span><span>Steam 冬季特卖 2026</span><span aria-hidden="true">/</span><span aria-current="page">{{ tier.label }}</span>
+    </nav>
+    <h1>{{ tier.label }} Steam 冬促游戏推荐（100 款）</h1>
+    <p class="page-head__lead">{{ tier.tagline }}。{{ tier.intro }}</p>
+    {% if tier.top_games %}
+    <p class="page-head__picks">
+      <span class="page-head__picks-label">本档最值得买</span>
+      {% for name in tier.top_games %}{% for g in tier.games %}{% if g.name == name %}<a class="pick-link" href="#app-{{ g.appid }}"><b>#{{ g.rank }}</b>{{ g.name }}<em>{{ g.price_text }} · -{{ g.discount_percent }}%</em></a>{% endif %}{% endfor %}{% endfor %}
+    </p>
+    {% endif %}
+    <p class="page-head__meta">
+      <span><strong>100</strong> 款精选</span><span class="meta-dot">·</span>
+      <span>价格区间 <strong>{{ tier.range_text }}</strong></span><span class="meta-dot">·</span>
+      <span>平均折后价 <strong>¥{{ tier.stats.avg_price }}</strong></span><span class="meta-dot">·</span>
+      <span>平均折扣 <strong>{{ tier.stats.avg_discount }}%</strong></span><span class="meta-dot">·</span>
+      <span>平均好评率 <strong>{{ tier.stats.avg_review_percent }}%</strong></span><span class="meta-dot">·</span>
+      <span>简中 <strong>{{ tier.stats.zh_cn_count }}</strong> 款</span><span class="meta-dot">·</span>
+      <span data-snapshot-date="{{ data.meta.snapshot_date }}" data-generated-at="{{ data.meta.generated_at }}">数据快照 {{ data.meta.snapshot_date }}</span>
+    </p>
+
+    <nav class="tier-tabs" aria-label="价格档导航">
+      <a class="tier-tab" href="/">全部<span>{{ data.meta.stats.total_games }}</span></a>
+      {% for t in data.meta.tiers %}
+      <a class="tier-tab{% if t.slug == tier.slug %} is-active{% endif %}" href="/tier/{{ t.slug }}/"{% if t.slug == tier.slug %} aria-current="page"{% endif %}>{{ t.short_label }}<span>100</span></a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="list-section" aria-label="{{ tier.label }} 100 款游戏">
+  <div class="container">
+    <div class="list-toolbar" data-tier-toolbar>
+      <label class="toolbar-search">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input type="search" id="tier-search" placeholder="搜索游戏名、开发商或分类…" autocomplete="off" data-tier-search aria-label="在本档中搜索">
+      </label>
+      <div class="filter-chips" role="group" aria-label="筛选本档游戏">
+        <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+        <button class="filter-chip" type="button" data-filter="zh">简中</button>
+        <button class="filter-chip" type="button" data-filter="top">90%+ 好评</button>
+        <button class="filter-chip" type="button" data-filter="deck">Deck 可玩</button>
+        <button class="filter-chip" type="button" data-filter="single">单人</button>
+        <button class="filter-chip" type="button" data-filter="coop">合作 / 多人</button>
+        <button class="filter-chip" type="button" data-filter="fav">收藏 <span data-fav-count>0</span></button>
+      </div>
+      <div class="toolbar-right">
+        <label class="toolbar-sort">
+          <span>排序</span>
+          <select data-tier-sort aria-label="排序方式">
+            <option value="rank">综合推荐</option>
+            <option value="price-asc">价格从低到高</option>
+            <option value="price-desc">价格从高到低</option>
+            <option value="discount">折扣最大</option>
+            <option value="review">好评率最高</option>
+            <option value="reviews">评测数最多</option>
+          </select>
+        </label>
+        <button class="btn btn--sm" type="button" data-random-pick data-random-list>随机抽一款</button>
+      </div>
+    </div>
+    <div class="toolbar-status">
+      <span class="toolbar-status__left"><span data-result-count aria-live="polite">显示 100 / 100 款</span><button class="btn btn--sm" type="button" data-export-favs hidden>复制收藏清单</button></span>
+      <span class="toolbar-status__hint">按档内综合推荐分排序 · 点击游戏名看详情或前往 Steam · 收藏与对比保存在本机浏览器 · 价格以 Steam 结算页为准</span>
+    </div>
+    <p class="mobile-scroll-hint">表格可左右滑动查看完整列，首列游戏名固定。</p>
+
+    <div class="table-wrap">
+      <table class="game-table" aria-label="{{ tier.label }} Steam 冬促游戏推荐">
+        <caption class="sr-only">{{ tier.label }} Steam 冬促游戏推荐：本档 100 款，按档内综合推荐分排序。</caption>
+        <thead>
+          <tr>
+            <th class="col-rank" scope="col">#</th>
+            <th class="col-game" scope="col">游戏</th>
+            <th class="col-tier" scope="col">档位</th>
+            <th class="col-discount" scope="col">折扣</th>
+            <th class="col-price" scope="col">价格</th>
+            <th class="col-review" scope="col">评价</th>
+            <th class="col-zh" scope="col">简中</th>
+            <th class="col-deck" scope="col">Deck</th>
+            <th class="col-release" scope="col">发售日</th>
+            <th class="col-actions" scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody data-tier-list>
+          {% for game in tier.games %}
+          {% include "game-row.jinja" %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" data-empty hidden>
+      <strong>没有符合条件的游戏</strong>
+      <span data-empty-text>换个关键词，或清空筛选重新看看本档 100 款。</span>
+      <div class="empty-state__actions">
+        <button class="btn btn--sm" type="button" data-reset-filters>清空筛选</button>
+        <a class="btn btn--sm" href="/?filter=fav" data-empty-fav-link hidden>查看全部档位的收藏</a>
+      </div>
+    </div>
+
+    <div class="list-notes">
+      <p>价格口径：{{ tier.range_text }}，下限包含、上限不包含；价格与库存以 Steam 结算页为准。本档高频分类：{{ tier.top_categories | join("、") }}。带金色序号的是本档前 3 名。机器可读版本：<a href="/api/v1/tiers/{{ tier.slug }}.json">/api/v1/tiers/{{ tier.slug }}.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="/methodology/">榜单方法</a></p>
+    </div>
+
+    <nav class="tier-pager" aria-label="相邻价格档">
+      {% if tier.index > 0 %}
+      {% set prev_tier = data.tiers[tier.index - 1] %}
+      <a class="tier-pager__prev" href="/tier/{{ prev_tier.slug }}/"><span aria-hidden="true">←</span> {{ prev_tier.label }} Steam 冬促游戏推荐</a>
+      {% else %}
+      <a class="tier-pager__prev" href="/"><span aria-hidden="true">←</span> 全部 1,100 款游戏</a>
+      {% endif %}
+      {% if tier.index < 10 %}
+      {% set next_tier = data.tiers[tier.index + 1] %}
+      <a class="tier-pager__next" href="/tier/{{ next_tier.slug }}/">{{ next_tier.label }} Steam 冬促游戏推荐 <span aria-hidden="true">→</span></a>
+      {% else %}
+      <a class="tier-pager__next" href="/">全部 1,100 款游戏 <span aria-hidden="true">→</span></a>
+      {% endif %}
+    </nav>
+  </div>
+</section>

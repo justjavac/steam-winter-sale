@@ -1,0 +1,245 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "冬促百选 API",
+    "version": "1.0.0",
+    "description": "2026 Steam 冬季特卖 11 档 × 100 款游戏榜单的只读静态 API。所有文件为静态 JSON/CSV，无需鉴权。价格单位为人民币分，时间戳为 ISO-8601。"
+  },
+  "servers": [
+    {
+      "url": "https://steam-winter-sale.justjavac.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/index.json": {
+      "get": {
+        "summary": "站点元数据、活动时间、统计与全部档位摘要",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/tiers/{slug}.json": {
+      "get": {
+        "summary": "单个价格档及 100 款游戏",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1-10",
+                "10-20",
+                "20-30",
+                "30-40",
+                "40-50",
+                "50-60",
+                "60-70",
+                "70-80",
+                "80-90",
+                "90-100",
+                "100-plus"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tier"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog.json": {
+      "get": {
+        "summary": "全部 1,100 款游戏及档位信息",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/catalog.csv": {
+      "get": {
+        "summary": "全部 1,100 款游戏的 CSV 表格",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/search-index.json": {
+      "get": {
+        "summary": "站内搜索使用的紧凑索引",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/descriptions.json": {
+      "get": {
+        "summary": "按 appid 索引的游戏简介与发行商（详情抽屉懒加载）",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Game": {
+        "type": "object",
+        "required": [
+          "rank",
+          "appid",
+          "name",
+          "price",
+          "price_text",
+          "discount_percent",
+          "review_percent",
+          "review_count",
+          "steam_url"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "description": "档内排名 1–100"
+          },
+          "appid": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer",
+            "description": "折后价，人民币分"
+          },
+          "price_text": {
+            "type": "string",
+            "example": "¥7.00"
+          },
+          "original_price": {
+            "type": "integer",
+            "description": "原价，人民币分"
+          },
+          "discount_percent": {
+            "type": "integer"
+          },
+          "review_label": {
+            "type": "string"
+          },
+          "review_percent": {
+            "type": "integer"
+          },
+          "review_count": {
+            "type": "integer"
+          },
+          "review_tone": {
+            "type": "string",
+            "enum": [
+              "great",
+              "good",
+              "mixed",
+              "low"
+            ]
+          },
+          "release_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "developers": {
+            "type": "string"
+          },
+          "publishers": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zh_cn": {
+            "type": "boolean"
+          },
+          "steam_deck": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "header_image": {
+            "type": "string",
+            "format": "uri"
+          },
+          "steam_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "score": {
+            "type": "number",
+            "description": "综合推荐分，满分 1.0"
+          }
+        }
+      },
+      "Tier": {
+        "type": "object",
+        "required": [
+          "index",
+          "slug",
+          "label",
+          "range_text",
+          "stats",
+          "games"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "range_text": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "intro": {
+            "type": "string"
+          },
+          "stats": {
+            "type": "object"
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Game"
+            }
+          }
+        }
+      }
+    }
+  }
+}

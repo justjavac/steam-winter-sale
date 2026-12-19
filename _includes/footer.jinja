@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/></svg>
+          </span>
+          <span class="brand__text">冬促百选 <span class="brand__sub">2026 Steam 冬季特卖价格档榜单</span></span>
+        </a>
+        <p>按折后价分为 11 档，每档 100 款，共 1,100 款国区折扣游戏。非 Valve 官方站点，与 Valve Corporation 无关联；Steam 及相关商标归 Valve 所有。价格与库存会变动，最终以 Steam 结算页为准。</p>
+      </div>
+      <nav class="footer__links" aria-label="页脚链接">
+        <a href="/methodology/">榜单方法</a>
+        <a href="/faq/">常见问题</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/api/v1/index.json">JSON API</a>
+        <a href="/api/v1/openapi.json">OpenAPI</a>
+        <a href="/api/v1/catalog.csv">CSV</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>数据快照 {{ data.meta.snapshot_date }} · 更新于 {{ data.meta.generated_at[:16] | replace("T", " ") }}（北京时间）· 价格单位 CNY</span>
+      <span>Built with <a href="https://github.com/justjavac/fus" target="_blank" rel="noopener">MoonBit + Fus</a></span>
+    </div>
+  </div>
+</footer>

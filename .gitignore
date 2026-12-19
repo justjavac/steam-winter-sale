@@ -1,0 +1,8 @@
+_site/
+.fus-cache/
+_build/
+.fus-snapshot.json
+data/raw/
+.DS_Store
+*.log
+.workbuddy-ai/
