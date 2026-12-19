@@ -27,7 +27,9 @@ bundles:
       - css/pages.css
   - output: app.js
     files:
-      - js/app.js
+      - js/core.js
+      - js/table.js
+      - js/overlays.js
 
 generate:
   llms: false

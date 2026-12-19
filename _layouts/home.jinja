@@ -107,6 +107,7 @@ layout: base
             </th>
           </tr>
           {% for game in tier.games %}
+          {% set eager_thumb = tier.index == 0 and loop.index <= 2 %}
           {% include "game-row.jinja" %}
           {% endfor %}
           {% endfor %}

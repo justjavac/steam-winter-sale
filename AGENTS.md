@@ -84,21 +84,31 @@ The production domain is `https://steam-winter-sale.justjavac.com`, configured i
 - `static/css/base.css` holds theme variables (light default, dark via `prefers-color-scheme`),
   header, search modal, footer and toast; `static/css/table.css` holds page head, tier tabs,
   toolbar, the table and responsive rules; `static/css/pages.css` holds methodology / FAQ / 404.
-- `_layouts/base.jinja` also hosts the SVG icon sprite (`#i-fav`, `#i-copy`, `#i-compare`, `#i-ext`),
-  the ended-sale banner, the mobile `.subnav`, the detail drawer, the compare tray/modal and the
-  back-to-top button.
-- `static/js/app.js` is a plain IIFE with no imports: countdown + ended banner, relative snapshot
-  freshness, tier toolbar (`.game-row` rows, group rows `.group-row`, `hidden` toggling, sorting by
-  re-appending rows, home tier tabs as client-side filter, URL state `?q=&filter=&sort=&tier=`),
-  favorites in `localStorage` + export, compare in `sessionStorage`, detail drawer (lazy
-  `/api/v1/descriptions.json`, `?game=` deep link), global search modal with keyboard navigation,
-  back-to-top, image error fallback and hash highlight.
-- Row markup is intentionally lean: header image and Steam URL are derived from `data-appid` in JS,
-  and descriptions live in `descriptions.json`, not in the table rows. Keep it that way; the home
-  page renders 1,100 rows.
+- Row action icons (fav / compare / copy) are drawn with CSS masks: `table.css` sets `--ic` to an
+  SVG data-URI on each button class and `.icon-btn::before` paints it with `background-color:
+  currentColor` + `mask-image`. Do not reintroduce per-row `<svg>` or a sprite — the home page renders
+  1,100 rows and the only `<svg>` left are 6 static chrome icons.
+- `_layouts/base.jinja` hosts the ended-sale banner, the mobile `.subnav`, the detail drawer, the
+  compare tray/modal and the back-to-top button.
+- JS is three plain scripts (no imports) sharing a `window.DC` namespace, bundled in this order:
+  - `static/js/core.js` — helpers (`toast`, `escapeHtml`, `copyText`, `trapFocus`, `imgUrl`,
+    `capsuleUrl`, `steamUrl`, `deckLabel`, `highlightHash`), countdown + ended banner, relative
+    snapshot freshness, back-to-top, image error fallback (capsule → header → `.is-failed`).
+  - `static/js/table.js` — favorites in `localStorage` + export, tier toolbar (`.game-row` rows,
+    group rows `.group-row`, `hidden` toggling, sorting by re-appending rows, home tier tabs as
+    client-side filter, URL state `?q=&filter=&sort=&tier=`), random pick, copy action.
+  - `static/js/overlays.js` — detail drawer (lazy `/api/v1/descriptions.json`, `?game=` deep link,
+    publisher + same-developer peers), compare in `sessionStorage`, global search modal (index
+    prefetch, `<mark>` highlighting, keyboard navigation) and global shortcuts.
+- Row markup is intentionally lean: image URLs (`capsule_231x87.jpg`, falling back to `header.jpg`),
+  the Steam URL and description/publisher lookups are derived from `data-appid` in JS; descriptions
+  live in `descriptions.json`, not in the table rows. Thumbnails are 100×38 (80×30 on mobile) and
+  only the first rows of a list are `loading="eager"` (`eager_thumb` set in the layout loop). Keep it
+  that way; the home page renders 1,100 rows.
 - `search-index.json` fields: `a` appid, `n` name, `s` tier slug, `l` tier label, `p` price cents,
   `pt` price text, `d` discount, `r` review %, `c` review count, `i` image, `g` categories,
   `e` developers + publishers, `z` zh-CN flag.
-- Bundles are declared in `fus.config.yaml` (`css/base.css`, `css/table.css`, `css/pages.css`, `js/app.js`);
+- Bundles are declared in `fus.config.yaml` (`css/base.css`, `css/table.css`, `css/pages.css`, and
+  `js/core.js` → `js/table.js` → `js/overlays.js` for `app.js`);
   `minify` is on. Static source CSS/JS are also emitted under `_site/css` and `_site/js` as
   fingerprinted copies — harmless, pages only reference the bundle.

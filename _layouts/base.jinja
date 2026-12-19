@@ -20,6 +20,8 @@
   <meta name="twitter:image" content="{{ site.url }}/og-default.png">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://shared.akamai.steamstatic.com">
+  <link rel="dns-prefetch" href="https://shared.akamai.steamstatic.com">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/app.css">
   <link rel="alternate" type="application/json" href="/api/v1/index.json" title="JSON API">
@@ -31,12 +33,6 @@
 </head>
 <body class="{{ page.body_class | default('') }}">
   <a class="skip-link" href="#main">跳到正文</a>
-  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
-    <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 20.3l-1.4-1.3C5.4 14.3 2.5 11.6 2.5 8.3 2.5 5.6 4.6 3.5 7.3 3.5c1.5 0 3 .7 4 1.9l.7.9.7-.9c1-1.2 2.5-1.9 4-1.9 2.7 0 4.8 2.1 4.8 4.8 0 3.3-2.9 6-8.1 10.7L12 20.3z"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1.1-1.1"/></symbol>
-    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M5 7h6M5 12h6M5 17h6"/><path d="M17 4v16M14 7l3-3 3 3M14 17l3 3 3-3"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
-  </svg>
   {% include "header.jinja" %}
   <div class="sale-banner" data-sale-banner hidden>
     <div class="container">
