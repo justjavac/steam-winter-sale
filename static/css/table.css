@@ -12,7 +12,7 @@
   flex-wrap: wrap;
   gap: 6px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .breadcrumb a {
@@ -31,7 +31,7 @@
 
 .page-head h1 {
   margin: 10px 0 6px;
-  font-size: clamp(22px, 2.4vw, 30px);
+  font-size: clamp(26px, 2.8vw, 36px);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -40,7 +40,7 @@
 .page-head__lead {
   max-width: 880px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -51,7 +51,7 @@
   gap: 6px 10px;
   margin-top: 10px;
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .page-head__meta strong {
@@ -73,7 +73,7 @@
 .countdown-inline b {
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 6px 8px;
   margin-top: 12px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .page-head__picks-label {
@@ -112,14 +112,14 @@
 .pick-link b {
   color: var(--amber);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 .pick-link em {
   color: var(--text-muted);
   font-style: normal;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 /* ---------- Tier tabs ---------- */
@@ -144,7 +144,7 @@
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14.5px;
   white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
@@ -163,7 +163,7 @@
   margin-left: 4px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 400;
 }
 
@@ -202,7 +202,7 @@
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
-  font-size: 13px;
+  font-size: 14.5px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -233,7 +233,7 @@
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 14px;
   white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -259,7 +259,7 @@
   background: var(--bg-subtle);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .filter-chip.is-active [data-fav-count] {
@@ -279,7 +279,7 @@
   align-items: center;
   gap: 6px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 
@@ -290,7 +290,7 @@
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 14px;
   outline: none;
 }
 
@@ -306,7 +306,7 @@
   flex-wrap: wrap;
   margin-bottom: 8px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .toolbar-status__left {
@@ -340,9 +340,9 @@
 
 .game-table {
   width: 100%;
-  min-width: 1040px;
+  min-width: 1120px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .game-table thead th {
@@ -353,9 +353,9 @@
   border-bottom: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 17px;
+  line-height: 18px;
   letter-spacing: 0.01em;
   text-align: left;
   white-space: nowrap;
@@ -384,7 +384,7 @@
   width: 54px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -441,7 +441,7 @@
 }
 
 .group-row__title {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
@@ -452,21 +452,21 @@
   background: var(--bg-inset);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 400;
 }
 
 .group-row__meta {
   margin-left: 10px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 400;
 }
 
 .group-row__link {
   float: right;
   color: var(--link);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 
@@ -533,7 +533,7 @@
   display: block;
   max-width: 310px;
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
   white-space: nowrap;
@@ -553,7 +553,7 @@
   gap: 5px;
   max-width: 310px;
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.45;
   white-space: nowrap;
   overflow: hidden;
@@ -578,7 +578,7 @@
   background: var(--bg);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   white-space: nowrap;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
@@ -596,7 +596,7 @@
   width: 68px;
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   text-align: right;
@@ -617,7 +617,7 @@
   display: block;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -626,7 +626,7 @@
   display: block;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.35;
   text-decoration: line-through;
 }
@@ -641,7 +641,7 @@
   align-items: center;
   gap: 6px;
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -676,7 +676,7 @@
 .review-count {
   margin-top: 1px;
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -688,19 +688,19 @@
 
 .game-table .col-zh {
   width: 54px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .game-table .col-deck {
   width: 96px;
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .game-table .col-release {
   width: 96px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 .flag-yes {
@@ -807,7 +807,7 @@
   border-radius: 5px;
   background: var(--bg);
   color: var(--text);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 500;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
@@ -838,14 +838,14 @@
   background: var(--bg-subtle);
   color: var(--text-secondary);
   text-align: center;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .empty-state strong {
   display: block;
   margin-bottom: 4px;
   color: var(--text);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .empty-state__actions {
@@ -861,7 +861,7 @@
 .list-notes {
   margin-top: 14px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.75;
 }
 
@@ -883,7 +883,7 @@
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .tier-pager a {
@@ -904,7 +904,7 @@
   display: none;
   margin-bottom: 8px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 /* ---------- Responsive ---------- */
@@ -917,7 +917,7 @@
     display: block;
   }
   .game-table {
-    min-width: 900px;
+    min-width: 960px;
   }
   .game-table thead th {
     position: static;
@@ -972,7 +972,7 @@
     min-width: 240px;
   }
   .game-table {
-    min-width: 820px;
+    min-width: 880px;
   }
   .toolbar-search {
     flex: 1 1 100%;
@@ -1018,7 +1018,7 @@
   .game-table {
     display: block;
     min-width: 0;
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .game-table thead {
     display: none;
@@ -1081,7 +1081,7 @@
   .game-cell__name {
     display: -webkit-box;
     max-width: none;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.35;
     white-space: normal;
     -webkit-line-clamp: 2;
@@ -1118,7 +1118,7 @@
     order: 4;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     text-align: left;
   }
@@ -1130,11 +1130,11 @@
   }
   .price-now {
     display: inline;
-    font-size: 14px;
+    font-size: 16px;
   }
   .price-was {
     display: inline;
-    font-size: 11.5px;
+    font-size: 13px;
   }
   .col-review {
     order: 4;
@@ -1144,7 +1144,7 @@
   }
   .review-line {
     gap: 4px;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .col-zh {
     order: 4;
@@ -1153,7 +1153,7 @@
   .col-deck {
     order: 4;
     display: inline-flex !important;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .col-release {
     display: none !important;
@@ -1167,7 +1167,7 @@
     font-size: 0;
   }
   .steam-link span {
-    font-size: 15px;
+    font-size: 16.5px;
   }
   /* Group headers become sticky section bars on phones */
   .game-table tbody tr.group-row {

@@ -108,7 +108,14 @@ The production domain is `https://steam-winter-sale.justjavac.com`, configured i
 - `search-index.json` fields: `a` appid, `n` name, `s` tier slug, `l` tier label, `p` price cents,
   `pt` price text, `d` discount, `r` review %, `c` review count, `i` image, `g` categories,
   `e` developers + publishers, `z` zh-CN flag.
+- Type scale: body `16px` (was 14px), table cells `14.5px`, secondary/meta text `12.5–14px`, page
+  titles `clamp(26px, 2.8vw, 36px)`. Sizes are plain `px` per rule — bump related `min-width` / fixed
+  heights together when changing them (table min-width is 1120px desktop / 960px ≤900px / 880px
+  ≤720px; container is 1280px).
 - Bundles are declared in `fus.config.yaml` (`css/base.css`, `css/table.css`, `css/pages.css`, and
-  `js/core.js` → `js/table.js` → `js/overlays.js` for `app.js`);
-  `minify` is on. Static source CSS/JS are also emitted under `_site/css` and `_site/js` as
-  fingerprinted copies — harmless, pages only reference the bundle.
+  `js/core.js` → `js/table.js` → `js/overlays.js` for `app.js`); `minify` is on. Fus also emits
+  fingerprinted copies of the source CSS/JS under `_site/css` and `_site/js`; pages never reference
+  them and the CI workflow deletes them before uploading the artifact.
+- Structured data: `home.jinja` emits `ItemList` (11 tiers) and `WebSite` + `SearchAction`
+  (`/?q={search_term_string}`, served by the client-side list search); `tier.jinja` emits `ItemList`
+  of 100 `Product/Offer` + `BreadcrumbList`; `faq.jinja` emits `FAQPage`.

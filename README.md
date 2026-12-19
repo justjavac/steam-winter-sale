@@ -111,7 +111,7 @@ Fus 0.4.0 的 `llms` 生成器模板上下文只暴露 `site`、`base`、`pages`
 - **Pull Request**：只运行检查与构建，并把 `_site/` 作为 `site-preview` artifact 上传（保留 7 天），不影响线上。
 - **手动触发**：Actions 页面选择 “Build and deploy to GitHub Pages” → Run workflow。
 
-仓库 Pages 设置需为 **Source: GitHub Actions**（已通过 API 配置）。页面只引用打包并带指纹的 `app.<hash>.css` 与 `app.<hash>.js`；`_site/css/*.css`、`_site/js/*.js` 是 Fus 对 `static/` 源文件的指纹副本（bundle 源），不被页面引用，可忽略。
+仓库 Pages 设置需为 **Source: GitHub Actions**（已通过 API 配置）。页面只引用打包并带指纹的 `app.<hash>.css` 与 `app.<hash>.js`；Fus 还会把 `static/` 源文件的指纹副本输出到 `_site/css/`、`_site/js/`（bundle 源，不被页面引用），CI 在构建后执行 `Prune unreferenced static copies` 步骤将其删除，并校验没有任何页面引用 `/css/` 或 `/js/` 路径。
 
 ### 自定义域名
 

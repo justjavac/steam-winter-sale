@@ -41,6 +41,18 @@ jobs:
           fus build --root . --json
           test -f _site/CNAME && cat _site/CNAME
 
+      - name: Prune unreferenced static copies
+        run: |
+          # Fus also emits fingerprinted copies of the bundle sources under _site/css and _site/js.
+          # Pages only reference the bundled app.<hash>.css / app.<hash>.js, so drop the duplicates.
+          rm -rf _site/css _site/js
+          if grep -rlE '"/css/|"/js/' _site --include='*.html' | grep -q .; then
+            echo 'ERROR: built pages reference /css/ or /js/ paths'
+            grep -rlE '"/css/|"/js/' _site --include='*.html' | head
+            exit 1
+          fi
+          ls -la _site | head -20
+
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v6

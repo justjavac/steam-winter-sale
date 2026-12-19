@@ -13,7 +13,7 @@ body_class: page-prose
 
 - **候选池**：Steam 商店搜索结果（`specials=1`、`category1=998`、`cc=cn`、`l=schinese`），覆盖相关性、用户评测、百元以内价格降序等多个排序维度。
 - **详情与价格**：Steam 公开的 `IStoreBrowseService/GetItems` 批量接口，统一取国区人民币折后价、原价、折扣比例、评测、发售日期、开发商、发行商、语言支持、分类与 Steam Deck 兼容状态。
-- **游戏图片与商店链接**：Steam 官方 CDN 头图与 `store.steampowered.com/app/{appid}/` 页面。
+- **游戏图片与商店链接**：Steam 官方 CDN 胶囊缩略图（`capsule_231x87.jpg`，详情抽屉使用 `header.jpg`）与 `store.steampowered.com/app/{appid}/` 页面。
 - **数据快照**：页面与 API 均来自同一份快照，更新时间显示在页脚与 `_data/meta.json`。特卖期间每日重建；活动结束后保留快照并标记为已结束。
 
 ## 收录范围

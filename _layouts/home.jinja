@@ -16,6 +16,25 @@ layout: base
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": {{ (data.meta.site_url ~ "/#website") | json }},
+  "name": "冬促百选",
+  "alternateName": "2026 Steam 冬季特卖价格档榜单",
+  "url": {{ (data.meta.site_url ~ "/") | json }},
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": {{ (data.meta.site_url ~ "/?q={search_term_string}") | json }}
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
 
 <section class="page-head">
   <div class="container">
