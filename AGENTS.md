@@ -160,9 +160,19 @@ the auto-injected `WebSite` JSON-LD `inLanguage` (`zh-Hans`) from it. Without it
 
 - `_layouts/home.jinja` and `_layouts/tier.jinja` both render one dense `<table class="game-table">`
   (Vercel / GitHub inspired); each row comes from `_includes/game-row.jinja`.
-- `static/css/base.css` holds theme variables (light default, dark via `prefers-color-scheme`),
-  header, search modal, footer and toast; `static/css/table.css` holds page head, tier tabs,
-  toolbar, the table and responsive rules; `static/css/pages.css` holds methodology / FAQ / 404.
+- `static/css/base.css` holds theme variables (light default; dark via `prefers-color-scheme`,
+  overridden by `<html data-theme="light|dark">` from the header toggle), header, search modal,
+  footer and toast; `static/css/table.css` holds page head, tier tabs, toolbar, the table and
+  responsive rules; `static/css/pages.css` holds methodology / FAQ / 404.
+- Theme toggle: an inline script in `_layouts/base.jinja` `<head>` applies `localStorage["dc-theme"]`
+  to `<html data-theme>` before first paint (no flash); `core.js` handles `[data-theme-toggle]`
+  clicks, persists the choice, updates `aria-label` and rewrites the two `theme-color` metas
+  (removing `media`) so the browser chrome follows the manual choice. With no stored preference the
+  system scheme wins and the toggle icon/label track `matchMedia`. The dark variable block exists
+  twice in `base.css` (`@media` + `[data-theme="dark"]`) — keep them in sync.
+- Header right side: `.search-open`, `.theme-toggle` (moon in light / sun in dark) and
+  `a.github-link` (repo link, new tab). Both icons are `.header-icon` 32×32 CSS-mask buttons
+  (`--ic` data-URI, same technique as row icons) — no inline `<svg>`.
 - Row action icons (fav / compare / copy) are drawn with CSS masks: `table.css` sets `--ic` to an
   SVG data-URI on each button class and `.icon-btn::before` paints it with `background-color:
   currentColor` + `mask-image`. Do not reintroduce per-row `<svg>` or a sprite — the home page renders

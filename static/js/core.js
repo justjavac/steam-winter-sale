@@ -101,6 +101,62 @@
   DC.steamUrl = steamUrl;
   DC.deckLabel = deckLabel;
 
+  /* ---------------- Theme toggle ---------------- */
+
+  var THEME_KEY = "dc-theme";
+  var themeBtn = document.querySelector("[data-theme-toggle]");
+  var mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var themeColors = { light: "#ffffff", dark: "#0d1117" };
+
+  function storedTheme() {
+    try {
+      var v = localStorage.getItem(THEME_KEY);
+      return v === "dark" || v === "light" ? v : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function resolvedTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    return mqDark && mqDark.matches ? "dark" : "light";
+  }
+
+  function syncThemeUi() {
+    var current = resolvedTheme();
+    var bg = themeColors[current];
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      metas[i].removeAttribute("media");
+      metas[i].setAttribute("content", bg);
+    }
+    if (themeBtn) {
+      var label = current === "dark" ? "切换为亮色模式" : "切换为深色模式";
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+    }
+  }
+
+  if (themeBtn) {
+    syncThemeUi();
+    themeBtn.addEventListener("click", function () {
+      var next = resolvedTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {}
+      syncThemeUi();
+    });
+    if (mqDark && mqDark.addEventListener) {
+      mqDark.addEventListener("change", function () {
+        if (!storedTheme()) syncThemeUi();
+      });
+    }
+  }
+
+  DC.resolvedTheme = resolvedTheme;
+
   /* ---------------- Countdown & sale banner ---------------- */
 
   var countdown = document.getElementById("sale-countdown");
