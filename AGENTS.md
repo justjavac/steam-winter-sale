@@ -116,9 +116,10 @@ and safe to edit.
 
 ### Site URL
 
-The production domain is `https://steam-winter-sale.justjavac.com`, configured in three places:
-`site.url` in `fus.config.yaml`, `site_url` in `tools/catalog/model.mbt`, and `static/CNAME`
-(copied to `_site/CNAME` for GitHub Pages). After changing any of them, run:
+The production domain is `https://steam-winter-sale.denohub.com` (EdgeOne Makers), configured in
+two places: `site.url` in `fus.config.yaml` and `site_url` in `tools/catalog/model.mbt`.
+`static/CNAME` keeps `steam-winter-sale.justjavac.com` for the GitHub Pages mirror — do not change
+it to the new domain. After changing the site URL, run:
 
 ```bash
 moon run tools/catalog --target native -- emit
@@ -132,9 +133,17 @@ the auto-injected `WebSite` JSON-LD `inLanguage` (`zh-Hans`) from it. Without it
 
 ### Deployment
 
-- `.github/workflows/pages.yml` builds with MoonBit + Fus on every push to `main`, PR and manual
-  dispatch, then deploys `_site` to GitHub Pages from `main` (Pages source: GitHub Actions, already
-  configured via API). DNS: `steam-winter-sale` CNAME → `justjavac.github.io`; HTTPS enforced.
+- EdgeOne Makers (primary): project `steam-winter-sale` (`makers-jkc0dvy2wj6r`, workspace
+  `default-pages-zone`). Build locally with Fus, then upload the built directory:
+  `PAGES_SOURCE=skills edgeone makers deploy _site --json` (CLI ≥ 1.7.0, logged in to the Tencent
+  Cloud account). EdgeOne runs no MoonBit/Fus build, so always rebuild `_site` first. Custom domain
+  `steam-winter-sale.denohub.com` is bound to the production environment; Aliyun DNS has
+  `steam-winter-sale` CNAME → `steam-winter-sale.denohub.com.pages.dnsoe6.com`; HTTPS is managed by
+  EdgeOne. `.edgeone/` (local project association) is gitignored.
+- GitHub Pages (mirror): `.github/workflows/pages.yml` builds with MoonBit + Fus on every push to
+  `main`, PR and manual dispatch, then deploys `_site` to GitHub Pages from `main` (Pages source:
+  GitHub Actions, already configured via API). DNS: `steam-winter-sale` CNAME → `justjavac.github.io`;
+  HTTPS enforced.
 - Build steps: install MoonBit (`cli.moonbitlang.com/install/unix.sh`) + `moon install justjavac/fus`
   → `fus check` → `fus build` → **Prune unreferenced static copies** (`rm -rf _site/css _site/js` and
   assert no page references `/css/` or `/js/`) → configure-pages → upload-pages-artifact → deploy-pages.

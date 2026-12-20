@@ -1,7 +1,7 @@
 site:
   title: 冬促百选
   description: 2026 Steam 冬季特卖价格档榜单：从 1–10 元到 100 元以上共 11 档，每档精选 100 款，附折后价、好评率与购买链接。
-  url: https://steam-winter-sale.justjavac.com
+  url: https://steam-winter-sale.denohub.com
   author: 冬促百选
   locale: zh_CN
   saleStart: "2026-12-18T02:00:00+08:00"

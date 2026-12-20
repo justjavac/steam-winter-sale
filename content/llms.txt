@@ -8,38 +8,38 @@
 - 价格档位：1–10、10–20、20–30、30–40、40–50、50–60、60–70、70–80、80–90、90–100、100 元以上；区间左闭右开，¥10.00 归入 10–20 档，¥100.00 归入 100 元以上档，¥1.00 以下不收录。
 - 收录规则：Steam 国区正在打折的付费游戏（type=game），排除 DLC、原声带、软件、免费游戏与捆绑包；每档恰好 100 款，全部 1,100 款 appid 唯一。
 - 排名方法：综合分 = 50% 口碑质量（贝叶斯平滑好评率）+ 25% 评测热度（对数评测数）+ 25% 折扣力度；同一开发商每档最多 6 款，不足 100 时按分数补足。
-- 数据更新时间：2026-12-19T20:54:34+08:00；数据快照：2026-12-19。
+- 数据更新时间：2026-12-20T21:13:49+08:00；数据快照：2026-12-20。
 - 价格与库存会变动，最终以 Steam 结算页为准；本站为非官方导购站，与 Valve 无关联。
 
 ## 价格档页面
 
-- [1–10 元（100 款）](https://steam-winter-sale.justjavac.com/tier/1-10/): 十块钱，买一段好时光。¥1.00–¥9.99。
-- [10–20 元（100 款）](https://steam-winter-sale.justjavac.com/tier/10-20/): 性价比最密集的甜点区。¥10.00–¥19.99。
-- [20–30 元（100 款）](https://steam-winter-sale.justjavac.com/tier/20-30/): 高分独游与经典 3A 的主场。¥20.00–¥29.99。
-- [30–40 元（100 款）](https://steam-winter-sale.justjavac.com/tier/30-40/): 一顿外卖，换几十小时快乐。¥30.00–¥39.99。
-- [40–50 元（100 款）](https://steam-winter-sale.justjavac.com/tier/40-50/): 准 3A 与年度游戏的折扣带。¥40.00–¥49.99。
-- [50–60 元（100 款）](https://steam-winter-sale.justjavac.com/tier/50-60/): 耐玩度拉满的一档。¥50.00–¥59.99。
-- [60–70 元（100 款）](https://steam-winter-sale.justjavac.com/tier/60-70/): 七十元以内摸到体量大作。¥60.00–¥69.99。
-- [70–80 元（100 款）](https://steam-winter-sale.justjavac.com/tier/70-80/): 当季热门与长线大作。¥70.00–¥79.99。
-- [80–90 元（100 款）](https://steam-winter-sale.justjavac.com/tier/80-90/): 日系 RPG 与开放世界扎堆。¥80.00–¥89.99。
-- [90–100 元（100 款）](https://steam-winter-sale.justjavac.com/tier/90-100/): 百元关口，精品云集。¥90.00–¥99.99。
-- [100 元以上（100 款）](https://steam-winter-sale.justjavac.com/tier/100-plus/): 不拼低价，拼体量与口碑。¥100.00 以上。
+- [1–10 元（100 款）](https://steam-winter-sale.denohub.com/tier/1-10/): 十块钱，买一段好时光。¥1.00–¥9.99。
+- [10–20 元（100 款）](https://steam-winter-sale.denohub.com/tier/10-20/): 性价比最密集的甜点区。¥10.00–¥19.99。
+- [20–30 元（100 款）](https://steam-winter-sale.denohub.com/tier/20-30/): 高分独游与经典 3A 的主场。¥20.00–¥29.99。
+- [30–40 元（100 款）](https://steam-winter-sale.denohub.com/tier/30-40/): 一顿外卖，换几十小时快乐。¥30.00–¥39.99。
+- [40–50 元（100 款）](https://steam-winter-sale.denohub.com/tier/40-50/): 准 3A 与年度游戏的折扣带。¥40.00–¥49.99。
+- [50–60 元（100 款）](https://steam-winter-sale.denohub.com/tier/50-60/): 耐玩度拉满的一档。¥50.00–¥59.99。
+- [60–70 元（100 款）](https://steam-winter-sale.denohub.com/tier/60-70/): 七十元以内摸到体量大作。¥60.00–¥69.99。
+- [70–80 元（100 款）](https://steam-winter-sale.denohub.com/tier/70-80/): 当季热门与长线大作。¥70.00–¥79.99。
+- [80–90 元（100 款）](https://steam-winter-sale.denohub.com/tier/80-90/): 日系 RPG 与开放世界扎堆。¥80.00–¥89.99。
+- [90–100 元（100 款）](https://steam-winter-sale.denohub.com/tier/90-100/): 百元关口，精品云集。¥90.00–¥99.99。
+- [100 元以上（100 款）](https://steam-winter-sale.denohub.com/tier/100-plus/): 不拼低价，拼体量与口碑。¥100.00 以上。
 
 ## 机器可读接口
 
-- [JSON API 索引](https://steam-winter-sale.justjavac.com/api/v1/index.json): 站点元数据、统计与档位摘要。
-- [完整游戏目录 JSON](https://steam-winter-sale.justjavac.com/api/v1/catalog.json): 全部 1,100 款游戏的结构化数据。
-- [完整游戏目录 CSV](https://steam-winter-sale.justjavac.com/api/v1/catalog.csv): 适合表格与数据处理的 UTF-8 CSV。
-- [OpenAPI 3.1 描述](https://steam-winter-sale.justjavac.com/api/v1/openapi.json): 所有静态端点的机器可读说明。
-- [站内搜索索引](https://steam-winter-sale.justjavac.com/api/v1/search-index.json): 紧凑的客户端搜索数据。
-- [完整 LLM 文本](https://steam-winter-sale.justjavac.com/llms-full.txt): 全部 1,100 款游戏的纯文本清单。
-- [站点地图](https://steam-winter-sale.justjavac.com/sitemap.xml) · [方法说明](https://steam-winter-sale.justjavac.com/methodology/) · [常见问题](https://steam-winter-sale.justjavac.com/faq/)
+- [JSON API 索引](https://steam-winter-sale.denohub.com/api/v1/index.json): 站点元数据、统计与档位摘要。
+- [完整游戏目录 JSON](https://steam-winter-sale.denohub.com/api/v1/catalog.json): 全部 1,100 款游戏的结构化数据。
+- [完整游戏目录 CSV](https://steam-winter-sale.denohub.com/api/v1/catalog.csv): 适合表格与数据处理的 UTF-8 CSV。
+- [OpenAPI 3.1 描述](https://steam-winter-sale.denohub.com/api/v1/openapi.json): 所有静态端点的机器可读说明。
+- [站内搜索索引](https://steam-winter-sale.denohub.com/api/v1/search-index.json): 紧凑的客户端搜索数据。
+- [完整 LLM 文本](https://steam-winter-sale.denohub.com/llms-full.txt): 全部 1,100 款游戏的纯文本清单。
+- [站点地图](https://steam-winter-sale.denohub.com/sitemap.xml) · [方法说明](https://steam-winter-sale.denohub.com/methodology/) · [常见问题](https://steam-winter-sale.denohub.com/faq/)
 
 ## 说明页
 
-- [榜单方法与数据口径](https://steam-winter-sale.justjavac.com/methodology/): 数据来源、价格边界、评分公式、更新与免责声明。
-- [常见问题](https://steam-winter-sale.justjavac.com/faq/): 冬促时间、档位含义、如何选购与数据更新。
+- [榜单方法与数据口径](https://steam-winter-sale.denohub.com/methodology/): 数据来源、价格边界、评分公式、更新与免责声明。
+- [常见问题](https://steam-winter-sale.denohub.com/faq/): 冬促时间、档位含义、如何选购与数据更新。
 
 ## 引用
 
-引用本站数据时请注明：冬促百选（2026 Steam 冬季特卖价格档榜单），数据快照 2026-12-19，https://steam-winter-sale.justjavac.com。
+引用本站数据时请注明：冬促百选（2026 Steam 冬季特卖价格档榜单），数据快照 2026-12-20，https://steam-winter-sale.denohub.com。

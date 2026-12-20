@@ -2,8 +2,8 @@
 
 把 2026 Steam 冬季特卖里值得买的国区折扣游戏，按折后价分成 11 个价格档，**每档 100 款，共 1,100 款**，放在一页表格里看完。
 
-- 线上地址：<https://steam-winter-sale.justjavac.com>
-- 数据快照：2026-12-19（冬促期间每日更新）
+- 线上地址：<https://steam-winter-sale.denohub.com>
+- 数据快照：2026-12-20（冬促期间每日更新）
 - 非 Valve 官方站点，与 Valve Corporation 无关联
 
 ## 能做什么
@@ -21,7 +21,7 @@
 
 - 只收国区、折扣中、已发售、评测数不少于 30 的付费单机或联机游戏；同一开发商在每个价格档最多 6 款，避免刷屏。
 - 综合推荐分 = 50% 好评质量（贝叶斯平滑）+ 25% 评测热度 + 25% 折扣力度。
-- 完整口径、边界规则与免责说明见 [榜单方法与数据口径](https://steam-winter-sale.justjavac.com/methodology/)，常见问题见 [FAQ](https://steam-winter-sale.justjavac.com/faq/)。
+- 完整口径、边界规则与免责说明见 [榜单方法与数据口径](https://steam-winter-sale.denohub.com/methodology/)，常见问题见 [FAQ](https://steam-winter-sale.denohub.com/faq/)。
 
 ## 开放数据（给开发者和 AI Agent）
 
@@ -29,13 +29,13 @@
 
 | 资源 | 地址 |
 |---|---|
-| 站点总览（llms.txt） | <https://steam-winter-sale.justjavac.com/llms.txt> |
-| 完整清单（llms-full.txt） | <https://steam-winter-sale.justjavac.com/llms-full.txt> |
-| API 索引 | <https://steam-winter-sale.justjavac.com/api/v1/index.json> |
-| 全量目录（JSON / CSV） | <https://steam-winter-sale.justjavac.com/api/v1/catalog.json> · [catalog.csv](https://steam-winter-sale.justjavac.com/api/v1/catalog.csv) |
-| 单个价格档 | `https://steam-winter-sale.justjavac.com/api/v1/tiers/{slug}.json`（slug 如 `1-10`、`100-plus`） |
-| 搜索索引 | <https://steam-winter-sale.justjavac.com/api/v1/search-index.json> |
-| 接口描述（OpenAPI 3.1） | <https://steam-winter-sale.justjavac.com/api/v1/openapi.json> |
+| 站点总览（llms.txt） | <https://steam-winter-sale.denohub.com/llms.txt> |
+| 完整清单（llms-full.txt） | <https://steam-winter-sale.denohub.com/llms-full.txt> |
+| API 索引 | <https://steam-winter-sale.denohub.com/api/v1/index.json> |
+| 全量目录（JSON / CSV） | <https://steam-winter-sale.denohub.com/api/v1/catalog.json> · [catalog.csv](https://steam-winter-sale.denohub.com/api/v1/catalog.csv) |
+| 单个价格档 | `https://steam-winter-sale.denohub.com/api/v1/tiers/{slug}.json`（slug 如 `1-10`、`100-plus`） |
+| 搜索索引 | <https://steam-winter-sale.denohub.com/api/v1/search-index.json> |
+| 接口描述（OpenAPI 3.1） | <https://steam-winter-sale.denohub.com/api/v1/openapi.json> |
 
 ## 数据与免责声明
 

@@ -42,7 +42,7 @@ struct TierDef {
   intro : String
 }
 
-let site_url : String = "https://steam-winter-sale.justjavac.com"
+let site_url : String = "https://steam-winter-sale.denohub.com"
 let sale_start_ts : Int = 1797530400
 let sale_end_ts : Int = 1799085600
 let max_release_ts : Int = 1797724800
